@@ -1,6 +1,8 @@
 
 # WebSleuth
 
+**GitHub Repository:** https://github.com/linzmon/WebSleuth
+
 ### Python-Based Web Application Security Assessment Framework
 
 WebSleuth is a Python-based web application security assessment framework designed to perform HTTP reconnaissance, website crawling, security configuration analysis, passive vulnerability checks, risk prioritisation, and automated report generation.
@@ -67,7 +69,7 @@ websleuth/
 Clone the repository:
 
 ```bash
-git clone <your-github-repository-url>
+git clone https://github.com/linzmon/WebSleuth
 cd websleuth
 ```
 
