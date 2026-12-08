@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSleuth Crawler Test</title>
+</head>
+<body>
+
+    <h1>Crawler Test Page</h1>
+
+    <a href="/about/">About</a>
+<a href="/contact?id=10">Contact</a>
+
+<a href="/admin/dashboard">Admin</a>
+<a href="/private/report">Private</a>
+<a href="/backup/archive">Backup</a>
+
+    <form action="/login" method="POST">
+
+        <input type="text" name="username" required>
+
+        <input type="password" name="password" required>
+
+        <textarea name="message"></textarea>
+
+        <select name="role">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+        </select>
+
+        <button type="submit">Login</button>
+
+    </form>
+<script>
+    fetch("/api/users");
+
+    fetch("/api/products?id=10");
+
+    axios.get("/api/profile");
+
+    const apiEndpoint = "/api/orders";
+</script>
+
+<script src="/test_api.js"></script>
+
+</body>
+</html>

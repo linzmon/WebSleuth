@@ -1,0 +1,8 @@
+User-agent: WebSleuth
+Crawl-delay: 2
+Disallow: /admin/
+Disallow: /private/
+Allow: /about/
+
+User-agent: *
+Disallow: /backup/

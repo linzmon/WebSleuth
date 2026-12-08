@@ -1,0 +1,210 @@
+import json
+import os
+from datetime import datetime, timezone
+from html import escape
+
+
+def generate_json_report(assessment, output_dir="reports/output"):
+    """Generate a JSON security assessment report."""
+
+    os.makedirs(output_dir, exist_ok=True)
+
+    report = {
+        "tool": "WebSleuth",
+        "report_generated": datetime.now(timezone.utc).isoformat(),
+        "assessment": assessment
+    }
+
+    filename = os.path.join(output_dir, "websleuth_report.json")
+
+    with open(filename, "w", encoding="utf-8") as file:
+        json.dump(report, file, indent=4)
+
+    return filename
+
+
+def generate_html_report(assessment, output_dir="reports/output"):
+    """Generate a standalone HTML security assessment report."""
+
+    os.makedirs(output_dir, exist_ok=True)
+
+    target = escape(str(assessment.get("target", "Unknown")))
+    risk_level = escape(str(assessment.get("risk_level", "Unknown")))
+    risk_score = escape(str(assessment.get("risk_score", 0)))
+    total = assessment.get("total_findings", 0)
+
+    severity_counts = assessment.get("severity_counts", {})
+    findings = assessment.get("findings", [])
+
+    severity_rows = ""
+
+    for severity, count in severity_counts.items():
+        severity_rows += f"""
+        <tr>
+            <td>{escape(str(severity))}</td>
+            <td>{escape(str(count))}</td>
+        </tr>
+        """
+
+    finding_rows = ""
+
+    for index, finding in enumerate(findings, start=1):
+
+        finding_rows += f"""
+        <tr>
+            <td>{index}</td>
+            <td>{escape(str(finding.get('title', 'Unknown')))}</td>
+            <td>{escape(str(finding.get('category', 'Unknown')))}</td>
+            <td>{escape(str(finding.get('severity', 'Unknown')))}</td>
+            <td>{escape(str(finding.get('description', '')))}</td>
+            <td>{escape(str(finding.get('evidence', '')))}</td>
+            <td>{escape(str(finding.get('recommendation', '')))}</td>
+        </tr>
+        """
+
+    if not findings:
+        finding_rows = """
+        <tr>
+            <td colspan="7">No findings were detected.</td>
+        </tr>
+        """
+
+    generated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+    html_content = f"""
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>WebSleuth Security Assessment Report</title>
+
+        <style>
+            body {{
+                font-family: Arial, sans-serif;
+                margin: 35px;
+                color: #222;
+                line-height: 1.5;
+            }}
+
+            h1, h2 {{
+                color: #17365d;
+            }}
+
+            .header {{
+                border-bottom: 3px solid #17365d;
+                padding-bottom: 15px;
+            }}
+
+            .summary {{
+                background: #f1f5f9;
+                padding: 18px;
+                margin-top: 20px;
+                border-radius: 6px;
+            }}
+
+            table {{
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 15px;
+            }}
+
+            th, td {{
+                border: 1px solid #ccc;
+                padding: 9px;
+                text-align: left;
+                overflow-wrap: anywhere;
+            }}
+
+            th {{
+                background: #17365d;
+                color: white;
+            }}
+
+            tr:nth-child(even) {{
+                background: #f5f5f5;
+            }}
+
+            .footer {{
+                margin-top: 30px;
+                font-size: 12px;
+                color: #666;
+            }}
+
+            @media print {{
+                body {{ margin: 15mm; }}
+                tr {{ page-break-inside: avoid; }}
+            }}
+        </style>
+    </head>
+
+    <body>
+
+        <div class="header">
+            <h1>WebSleuth</h1>
+            <h2>Web Application Security Assessment Report</h2>
+            <p>Generated: {generated}</p>
+        </div>
+
+        <div class="summary">
+            <h2>Assessment Summary</h2>
+            <p><strong>Target:</strong> {target}</p>
+            <p><strong>Total Findings:</strong> {total}</p>
+            <p><strong>Risk Level:</strong> {risk_level}</p>
+            <p><strong>Risk Score:</strong> {risk_score}</p>
+        </div>
+
+        <h2>Severity Breakdown</h2>
+
+        <table>
+            <tr>
+                <th>Severity</th>
+                <th>Count</th>
+            </tr>
+            {severity_rows}
+        </table>
+
+        <h2>Detailed Findings</h2>
+
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Finding</th>
+                <th>Category</th>
+                <th>Severity</th>
+                <th>Description</th>
+                <th>Evidence</th>
+                <th>Recommendation</th>
+            </tr>
+            {finding_rows}
+        </table>
+
+        <div class="footer">
+            <p>
+                Generated by WebSleuth Web Application Security
+                Assessment Framework.
+            </p>
+            <p>
+                Findings are automated indicators and should be manually
+                validated before being treated as confirmed vulnerabilities.
+            </p>
+        </div>
+
+    </body>
+    </html>
+    """
+
+    filename = os.path.join(output_dir, "websleuth_report.html")
+
+    with open(filename, "w", encoding="utf-8") as file:
+        file.write(html_content)
+
+    return filename
+
+
+def generate_reports(assessment, output_dir="reports/output"):
+    """Generate both JSON and HTML reports."""
+
+    return {
+        "json": generate_json_report(assessment, output_dir),
+        "html": generate_html_report(assessment, output_dir)
+    }
