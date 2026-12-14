@@ -18,3 +18,31 @@ reports/output/
 
 # Operating system files
 .DS_Store
+
+# Secrets
+.env
+*.pem
+*.key
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets
+.env
+*.pem
+*.key
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated scan reports
+reports/*_report.html
+reports/*_report.pdf
+
+# Generated scan reports
+reports/*_report.html
+reports/*_report.pdf

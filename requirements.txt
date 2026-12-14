@@ -1,5 +1,8 @@
-beautifulsoup4==4.15.0
-cryptography==51.0.1
-pytest==9.2.0
-requests==2.34.2
-rich==15.0.0
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+jinja2>=3.1.0
+rich>=13.0.0
+cryptography>=42.0.0
+
+# Optional - only needed if you use --pdf
+weasyprint>=61.0
